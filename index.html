@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AtomBrix | end-to-end IT solutions — from SaaS and ERP to web design, SEO, and marketing automation.</title>
+  <meta name="keywords" content="AtomBrix, SaaS solutions, ERP development, Website development, SEO services, IT solutions, Digital transformation, Custom software, Web applications, Business IT, Digital marketing"/>
+<meta name="author" content="AtomBrix Company"/>
+<meta name="robots" content="index, follow"/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta property="og:title" content="AtomBrix - Digital Solutions & IT Excellence"/>
+<meta property="og:description" content="AtomBrix is your expert partner for comprehensive digital transformation. We engineer growth with custom SaaS, ERP, Web Development, and cutting-edge SEO/IT solutions."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.atombrix.com"/>
+<meta property="og:image" content="https://www.atombrix.com/images/atombrix-logo-share.png"/> 
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@atombrix"/>
+<meta name="twitter:title" content="AtomBrix - Digital Solutions & IT Excellence"/>
+<meta name="twitter:description" content="AtomBrix is your expert partner for comprehensive digital transformation. We engineer growth with custom SaaS, ERP, Web Development, and cutting-edge SEO/IT solutions."/>
+<meta name="twitter:image" content="https://www.atombrix.com/images/atombrix-logo-share.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      background: #f9fafb;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    header h1 {
+      color: #0066cc;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    
+    nav a {
+      color: #333;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: .3s;
+      position: relative;
+    }
+    
+    nav a:hover {
+      color: #0066cc;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #0066cc;
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    section {
+      min-height: 100vh;
+      padding: 6rem 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    /* Hero */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0066cc, #0099ff);
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      animation: fadeDown 1.5s ease;
+    }
+    
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      font-size: 1.2rem;
+      color: #f1f1f1;
+      animation: fadeUp 1.5s ease;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #0066cc;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 103, 204, 0.3);
+    }
+    
+    .cta-button:hover {
+      background: #0052a3;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 103, 204, 0.4);
+    }
+    
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* About */
+    .about h2 {
+      color: #0066cc;
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .about h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #0066cc;
+      border-radius: 2px;
+    }
+    
+    .about p {
+      max-width: 800px;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    /* Services */
+    .services {
+      background: #f0f4f8;
+    }
+    
+    .services h2 {
+      text-align: center;
+      color: #0066cc;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    
+    .services h2::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #0066cc;
+      border-radius: 2px;
+    }
+    
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: .3s;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #0066cc;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card i {
+      font-size: 3rem;
+      color: #0066cc;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card h3 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+    
+    .card p {
+      color: #666;
+    }
+    
+    /* People */
+    .team {
+      text-align: center;
+    }
+    
+    .team h2 {
+      color: #0066cc;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    
+    .team h2::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #0066cc;
+      border-radius: 2px;
+    }
+    
+    .people {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+    }
+    
+    .person {
+      background: #fff;
+      border-radius: 15px;
+      padding: 2rem;
+      width: 300px;
+      transition: .3s;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .person:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .person img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #0066cc;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+    }
+    
+    .person h3 {
+      color: #0066cc;
+      margin-bottom: 0.5rem;
+    }
+    
+    .person p {
+      color: #666;
+      margin-bottom: 1rem;
+    }
+    
+    .person a {
+      color: #0066cc;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: .3s;
+    }
+    
+    .person a:hover {
+      color: #0052a3;
+    }
+    
+    /* Contact */
+    .contact {
+      background: linear-gradient(135deg, #0066cc, #0099ff);
+      text-align: center;
+      padding: 5rem 2rem;
+      color: #fff;
+    }
+    
+    .contact h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .socials a {
+      color: #fff;
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: .3s;
+      display: inline-block;
+    }
+    
+    .socials a:hover {
+      transform: translateY(-5px);
+      color: #e0e0e0;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #fff;
+      color: #555;
+      font-size: 0.9rem;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+        flex-direction: column;
+      }
+      
+      nav {
+        margin-top: 1rem;
+      }
+      
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+      
+      section {
+        padding: 6rem 5%;
+      }
+      
+      .hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .people {
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AtomBrix</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#team">People</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h2>Innovating the Digital World</h2>
+      <p>AtomBrix empowers businesses with end-to-end IT solutions — from SaaS and ERP to web design, SEO, and marketing automation.</p>
+      <a href="#contact" class="cta-button">Get In Touch</a>
+    </div>
+  </section>
+  
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About AtomBrix</h2>
+    <p>We are a technology-driven company dedicated to shaping the digital future. AtomBrix delivers innovative software and business solutions designed to enhance efficiency, performance, and growth. With a focus on excellence and innovation, we help enterprises transform ideas into success stories.</p>
+  </section>
+  
+  <!-- Services -->
+  <section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="card">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>Web Development</h3>
+        <p>Custom-built websites that are responsive, modern, and optimized for every device.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-database"></i>
+        <h3>ERP Solutions</h3>
+        <p>Enterprise-grade systems that streamline business operations and improve decision-making.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-cloud"></i>
+        <h3>SaaS Products</h3>
+        <p>Scalable and reliable SaaS development to bring your product vision to life.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>SEO & Marketing</h3>
+        <p>Enhance visibility and accelerate growth with our digital marketing expertise.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- People -->
+  <section class="team" id="team">
+    <h2>Our People</h2>
+    <div class="people">
+      <div class="person">
+        <img src="" alt="Hasan">
+        <h3>Hasan</h3>
+        <p>Project Manager</p>
+        <a href="https://linkedin.com/in/" target="_blank">
+          <i class="fab fa-linkedin"></i>
+ 
+      </div>
+             </a>
+      <div class="person">
+        <img src="" alt="Ammar">
+        <h3>Ammar</h3>
+        <p>Business Development Executive</p>
+        <a href="https://linkedin.com/in/iamammark" target="_blank">
+          <i class="fab fa-linkedin"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: contact@atombrix.com | Phone: +92-316-2594114</p>
+    <div class="socials">
+      <a href="https://linkedin.com/company/atombrix" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </section>
+  
+  <footer>© 2025 AtomBrix | All Rights Reserved.</footer>
+  
+  <!-- Smooth Scroll Script -->
+  <script>
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
