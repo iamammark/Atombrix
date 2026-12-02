@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080f1b">
+  <meta name="description" content="Something elemental is coming. AtomBrix is a new game inspired by chemistry and the periodic table. Coming soon to iOS and Android.">
+  <meta property="og:title" content="AtomBrix — Something elemental is coming.">
+  <meta property="og:description" content="A little mystery. A lot of chemistry. A new game inspired by chemistry and the periodic table. Coming soon.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="dark light">
+  <title>AtomBrix — Something elemental is coming.</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply saved appearance before paint. No personal information is stored.
+    (function () {
+      var theme = 'dark', motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+      try {
+        var savedTheme = localStorage.getItem('atombrix.theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+        if (localStorage.getItem('atombrix.motion') === 'off') motion = 'off';
+      } catch (_) { /* Storage may be disabled; the site still works. */ }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.motion = motion;
+    }());
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/engine.js"></script>
+  <script defer src="./js/game.js"></script>
+  <script defer src="./js/scene.js"></script>
+  <script defer src="./js/app.js"></script>
+<!-- Background music: place your MP3 beside this HTML file. -->
+<audio id="background-music"
+       src="./Stay Inside Me.mp3"
+       loop
+       preload="auto"></audio>
+
+<!-- Uses the website's existing light/dark button styles. -->
+<button id="music-toggle"
+        type="button"
+        class="button button-glass"
+        aria-label="Background music"
+        aria-pressed="false"
+        style="position:fixed;left:18px;
+               bottom:max(18px,env(safe-area-inset-bottom));
+               z-index:40;backdrop-filter:blur(12px);
+               -webkit-backdrop-filter:blur(12px);">
+  ♪ Music: off
+</button>
+
+<script>
+(() => {
+  const music = document.getElementById("background-music");
+  const button = document.getElementById("music-toggle");
+
+  // Start quietly at 5% volume, where supported.
+  music.volume = 0.05;
+
+  function stopAutomaticRetries() {
+    document.removeEventListener("click", startAfterInteraction);
+    document.removeEventListener("keydown", startAfterInteraction);
+  }
+
+  async function playMusic() {
+    try {
+      await music.play();
+      stopAutomaticRetries();
+    } catch (error) {
+      // Autoplay may be blocked until the visitor interacts.
+      if (error.name !== "NotAllowedError" &&
+          error.name !== "AbortError") {
+        console.warn("Background music could not play:", error);
+      }
+    }
+  }
+
+  function startAfterInteraction(event) {
+    // Let the music button handle its own interaction.
+    if (button.contains(event.target)) return;
+
+    if (event.type === "keydown" &&
+        ["Shift", "Control", "Alt", "Meta", "Escape"].includes(event.key)) {
+      return;
+    }
+
+    playMusic();
+  }
+
+  button.addEventListener("click", () => {
+    // Respect manual pause: later clicks must not restart music.
+    stopAutomaticRetries();
+
+    if (music.paused) {
+      playMusic();
+    } else {
+      music.pause();
+    }
+  });
+
+  function updateButton() {
+    const playing = !music.paused;
+    button.textContent = playing ? "♪ Music: on" : "♪ Music: off";
+    button.setAttribute("aria-pressed", String(playing));
+  }
+
+  music.addEventListener("playing", updateButton);
+  music.addEventListener("pause", updateButton);
+
+  music.addEventListener("error", () => {
+    stopAutomaticRetries();
+    button.textContent = "♪ Music unavailable";
+    button.setAttribute("aria-pressed", "false");
+    button.title = "Check the MP3 filename and location.";
+    button.disabled = true;
+  });
+
+  document.addEventListener("click", startAfterInteraction);
+  document.addEventListener("keydown", startAfterInteraction);
+
+  playMusic();
+})();
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Original inline vector icons: no external scripts, fonts or tracking. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-atom" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.15"><ellipse cx="20" cy="20" rx="7.5" ry="17"/><ellipse cx="20" cy="20" rx="7.5" ry="17" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="7.5" ry="17" transform="rotate(120 20 20)"/></g><circle cx="20" cy="20" r="2.8" fill="currentColor"/><circle cx="33" cy="12" r="2" fill="currentColor"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.8 13.2Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 8-7 2-3 7-4-17Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2M3 7 1 10l2 3m18-6 2 3-2 3"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m4 3 12 18h4L8 3H4Zm0 18L20 3"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+      <symbol id="i-apple" viewBox="0 0 24 28"><path fill="currentColor" stroke="none" d="M16.6 4.7c.9-1.1 1.5-2.5 1.4-3.9-1.3.1-2.9.9-3.8 2-.8.9-1.5 2.4-1.3 3.8 1.5.1 2.9-.8 3.7-1.9ZM21 19.7c-.5 1.2-.8 1.7-1.5 2.8-.9 1.3-2.1 3-3.6 3-1.4.1-1.8-.9-3.8-.9-1.9 0-2.4.9-3.8.9-1.5 0-2.6-1.5-3.5-2.9C2.1 18.8 1.3 13.5 3 10.6c1.2-2.1 3-3.3 4.8-3.3 1.8 0 2.9 1 4.3 1 1.3 0 2.1-1 4.2-1 1.5 0 3.1.8 4.3 2.2-3.8 2.1-3.2 7.5.4 10.2Z"/></symbol>
+    </defs>
+  </svg>
+  <div class="atmosphere" aria-hidden="true"><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div></div>
+
+  <div id="page-content" class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="AtomBrix home">
+  <img class="brand-mark" src="./favicon.png" alt="">
+</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#stay-in-the-loop">Stay in the loop</a>
+        <a class="nav-link" href="#follow">Follow along</a>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-option" data-set-theme="light" aria-label="Use light theme" aria-pressed="false"><svg class="icon"><use href="#i-sun"/></svg></button>
+          <button type="button" class="theme-option" data-set-theme="dark" aria-label="Use dark theme" aria-pressed="true"><svg class="icon"><use href="#i-moon"/></svg></button>
+        </div>
+        <button type="button" class="button button-glass header-wishlist" data-open-wishlist><svg class="icon"><use href="#i-heart"/></svg><span>Wishlist</span></button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow launch-label"><span class="status-dot"></span> Coming soon <span class="eyebrow-divider">/</span> <span>iOS &amp; Android</span></div>
+          <h1 id="hero-title">Something<br><span class="gradient-text">elemental</span><br>and fun</h1>
+          <p class="hero-description">A indie game inspired by chemistry<br class="desktop-break"> and the periodic table.</p>
+          <div class="hero-actions">
+            <button type="button" class="button button-primary" data-open-wishlist>Join the wishlist<svg class="icon"><use href="#i-arrow"/></svg></button>
+            <a class="text-link" href="#stay-in-the-loop">Keep me posted<svg class="icon"><use href="#i-up-right"/></svg></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div id="chemistry-scene" class="chemistry-scene" role="img" aria-label="Glossy hydrogen, oxygen, carbon, sodium and chlorine tiles floating among orbital paths.">
+            <div class="scene-halo"></div>
+            <div class="scene-camera">
+              <div class="scene-layer periodic-layer" data-depth="6"><svg id="periodic-silhouette" viewBox="0 0 500 240" aria-hidden="true"></svg></div>
+              <div class="scene-layer orbital-layer" data-depth="10">
+                <svg class="orbit-art" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+                  <defs><linearGradient id="orbit-gradient" x1="70" y1="50" x2="540" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="currentColor" stop-opacity=".05"/><stop offset=".48" stop-color="currentColor" stop-opacity=".8"/><stop offset="1" stop-color="currentColor" stop-opacity=".06"/></linearGradient></defs>
+                  <g stroke="url(#orbit-gradient)" stroke-width="1"><ellipse cx="306" cy="307" rx="270" ry="120" transform="rotate(-37 306 307)"/><ellipse cx="306" cy="307" rx="265" ry="111" transform="rotate(42 306 307)"/><ellipse cx="306" cy="307" rx="180" ry="247" transform="rotate(-18 306 307)"/></g>
+                </svg>
+              </div>
+              <div class="element-wrap element-carbon scene-layer" data-depth="12"><div class="float float-c"><div class="element-card carbon"><span class="atomic-number">6</span><span class="element-rivet"></span><strong class="element-symbol">C</strong><span class="element-name">Carbon</span></div></div></div>
+              <div class="element-wrap element-oxygen scene-layer" data-depth="25"><div class="float float-o"><div class="element-card oxygen"><span class="atomic-number">8</span><span class="element-rivet"></span><strong class="element-symbol">O</strong><span class="element-name">Oxygen</span></div></div></div>
+              <div class="element-wrap element-hydrogen scene-layer" data-depth="37"><div class="float float-h"><div class="element-card hydrogen"><span class="atomic-number">1</span><span class="element-rivet"></span><strong class="element-symbol">H</strong><span class="element-name">Hydrogen</span></div></div></div>
+              <div class="element-wrap element-chlorine scene-layer" data-depth="21"><div class="float float-cl"><div class="element-card chlorine"><span class="atomic-number">17</span><span class="element-rivet"></span><strong class="element-symbol">Cl</strong><span class="element-name">Chlorine</span></div></div></div>
+              <div class="element-wrap element-sodium scene-layer" data-depth="29"><div class="float float-na"><div class="element-card sodium"><span class="atomic-number">11</span><span class="element-rivet"></span><strong class="element-symbol">Na</strong><span class="element-name">Sodium</span></div></div></div>
+              <div class="scene-layer particle p-one" data-depth="42"></div><div class="scene-layer particle p-two" data-depth="17"></div><div class="scene-layer particle p-three" data-depth="9"></div><div class="scene-layer particle p-four" data-depth="26"></div>
+            </div>
+          </div>
+          <button type="button" id="tilt-button" class="tilt-button"><svg class="icon"><use href="#i-phone"/></svg>Enable tilt effect</button>
+          <div id="mini-host" class="mini-host" tabindex="0" role="button" aria-label="Background block game. Press Enter to play with the keyboard." aria-describedby="mini-help">
+            <span id="mini-help" class="mini-hint">Enter to play <span>·</span> Esc to leave</span>
+            <canvas id="blocks-canvas" width="260" height="312" aria-hidden="true"></canvas>
+            <span class="mobile-play-hint">Tap to play <svg class="icon"><use href="#i-up-right"/></svg></span>
+          </div>
+        </div>
+
+        <div class="store-buttons" aria-label="Coming soon to iOS and Android">
+          <button type="button" class="store-button" data-destination="appStore" aria-label="App Store — coming soon"><svg class="store-logo apple-logo"><use href="#i-apple"/></svg><span><small>Coming soon to</small><strong>App Store</strong></span></button>
+          <button type="button" class="store-button" data-destination="googlePlay" aria-label="Google Play — coming soon"><svg class="store-logo" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 1v26l13-13Z" fill="#55cce3"/><path d="m2 1 16 9-3 4Z" fill="#68db9b"/><path d="m2 27 16-9-3-4Z" fill="#ff697f"/><path d="m15 14 3-4 6 4-6 4Z" fill="#ffcd65"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></button>
+        </div>
+      </section>
+
+      <section id="stay-in-the-loop" class="signup-panel glass" aria-labelledby="signup-title">
+        <div class="signup-copy"><p class="eyebrow">The first to know.</p><h2 id="signup-title">Launch news & updates.</h2></div>
+        <form id="subscribe-form" class="signup-form" novalidate>
+          <label class="sr-only" for="subscribe-email">Your email address</label>
+          <div class="email-field"><svg class="icon"><use href="#i-mail"/></svg><input id="subscribe-email" name="email" type="email" placeholder="Your email address" autocomplete="email" maxlength="254" required aria-describedby="subscribe-note subscribe-feedback"><button class="button button-primary button-submit" type="submit">Notify me<svg class="icon"><use href="#i-up-right"/></svg></button></div>
+          <p id="subscribe-note" class="form-note">Subscribe for the launch announcement.</p>
+          <p id="subscribe-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <footer id="follow" class="site-footer">
+      <p class="footer-tagline"><span class="status-dot"></span>A little mystery. A lot of chemistry.</p>
+      <div class="footer-actions">
+        <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false" aria-label="Pause background motion"><svg class="icon"><use href="#i-pause"/></svg><span>Motion on</span></button>
+        <div class="socials"><span>Follow the build</span><button class="social-button" type="button" data-destination="instagram" aria-label="Instagram — link coming soon"><svg class="icon"><use href="#i-instagram"/></svg></button><button class="social-button" type="button" data-destination="youtube" aria-label="YouTube — link coming soon"><svg class="icon"><use href="#i-youtube"/></svg></button><button class="social-button" type="button" data-destination="x" aria-label="X — link coming soon"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="wishlist-dialog" class="wishlist-dialog" aria-labelledby="wishlist-title" aria-describedby="wishlist-description">
+    <div class="wishlist-card glass">
+      <button type="button" class="icon-button dialog-close" data-close-wishlist aria-label="Close wishlist"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="wishlist-symbol"><svg class="icon"><use href="#i-heart"/></svg><span class="symbol-spark"></span></div>
+      <p class="eyebrow">A little anticipation.</p><h2 id="wishlist-title">Be there<br>at the <span class="gradient-text">beginning.</span></h2>
+      <p id="wishlist-description">A new game. An elemental idea.<br>Get the word when AtomBrix arrives.</p>
+      <form id="wishlist-form" novalidate>
+        <label for="wishlist-email">Your email address</label>
+        <div class="email-field"><svg class="icon"><use href="#i-mail"/></svg><input id="wishlist-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required aria-describedby="wishlist-note wishlist-feedback"></div>
+        <button class="button button-primary wishlist-submit" type="submit">Join the wishlist<svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p id="wishlist-note" class="form-note">Just launch news. No spoilers.</p><p id="wishlist-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+      <p class="wishlist-platforms">Coming soon <span>·</span> iOS &amp; Android</p>
+    </div>
+  </dialog>
+
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title" aria-describedby="game-description">
+    <div class="game-modal-content">
+      <div class="game-modal-heading"><div><p class="eyebrow">A little play, while you wait.</p><h2 id="game-title">Take a block break.</h2></div><button type="button" class="icon-button" id="close-game" aria-label="Close game and return to background"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <p id="game-description" class="game-description">Make a row. Start fresh. Keep going.</p>
+      <div id="expanded-stage" class="expanded-stage"></div>
+      <div class="touch-controls" role="group" aria-label="Game controls">
+        <button type="button" data-game-action="left" aria-label="Move left"><svg class="icon"><use href="#i-left"/></svg><span>Left</span></button>
+        <button type="button" data-game-action="rotate" aria-label="Rotate block"><svg class="icon"><use href="#i-rotate"/></svg><span>Rotate</span></button>
+        <button type="button" data-game-action="right" aria-label="Move right"><svg class="icon"><use href="#i-arrow"/></svg><span>Right</span></button>
+        <button type="button" data-game-action="down" aria-label="Soft drop"><svg class="icon"><use href="#i-down"/></svg><span>Down</span></button>
+        <button type="button" data-game-action="drop" aria-label="Drop immediately"><svg class="icon"><use href="#i-drop"/></svg><span>Drop</span></button>
+      </div>
+      <p class="game-footnote">A classic little diversion. AtomBrix is still under wraps.</p>
+    </div>
+  </dialog>
+  <div id="toast" class="toast glass" role="status" aria-live="polite" hidden><svg class="icon"><use href="#i-info"/></svg><span></span></div>
+  <p id="game-announcer" class="sr-only" aria-live="polite"></p>
+  <noscript><div class="noscript-notice">JavaScript is off. The teaser is still here; themes, wishlist forms and the background game need JavaScript.</div></noscript>
+</body>
+</html>
