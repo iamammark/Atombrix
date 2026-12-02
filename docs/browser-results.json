@@ -1,0 +1,110 @@
+{
+  "environment": "Local Chromium; inline rendering of the exact standalone build. URL navigation is restricted in this environment. Mobile is emulated, not a physical device.",
+  "results": [
+    {
+      "name": "all five local application scripts initialize",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "theme switching preserves entered text and updates controls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cursor parallax moves the scene, not the headline",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "subscription validates input and reports no submission honestly",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "wishlist opens, traps focus, validates, closes and restores focus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unconfigured store/social actions do not navigate to fake destinations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop keyboard takeover, left movement, hard drop and Escape work at original size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "email typing and arrow/space keys are isolated from the game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "motion pause stops autoplay but still permits deliberate play",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mini-game has no frame or backdrop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390px mobile page has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile tap expands the same state, touch controls work, close restores the background",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "responsive containers fit 12 widths from 320px to 1920px",
+      "passed": true,
+      "detail": [
+        320,
+        375,
+        390,
+        600,
+        768,
+        800,
+        810,
+        900,
+        1024,
+        1280,
+        1440,
+        1920
+      ]
+    },
+    {
+      "name": "mobile landscape expanded controls remain visible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reduced-motion mode freezes decoration while allowing intentional play",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no unhandled JavaScript errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no network calls, email requests, external fonts or CDN dependencies",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

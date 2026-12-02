@@ -1,0 +1,89 @@
+TAP version 13
+# {"simulatedMinutes":100,"pieces":6561,"rowResets":946,"safetyResets":226}
+# Subtest: starts with a 10 × 12 empty board and a valid random piece
+ok 1 - starts with a 10 × 12 empty board and a valid random piece
+  ---
+  duration_ms: 2.007127
+  type: 'test'
+  ...
+# Subtest: randomized seven-bag contains every shape once per bag
+ok 2 - randomized seven-bag contains every shape once per bag
+  ---
+  duration_ms: 0.768248
+  type: 'test'
+  ...
+# Subtest: four clockwise rotations preserve each shape
+ok 3 - four clockwise rotations preserve each shape
+  ---
+  duration_ms: 0.680029
+  type: 'test'
+  ...
+# Subtest: collisions reject both walls, the floor and occupied cells
+ok 4 - collisions reject both walls, the floor and occupied cells
+  ---
+  duration_ms: 0.524961
+  type: 'test'
+  ...
+# Subtest: movement and wall-kick rotation stay in bounds
+ok 5 - movement and wall-kick rotation stay in bounds
+  ---
+  duration_ms: 0.529968
+  type: 'test'
+  ...
+# Subtest: a full row resets the ENTIRE board, including unrelated blocks
+ok 6 - a full row resets the ENTIRE board, including unrelated blocks
+  ---
+  duration_ms: 0.728519
+  type: 'test'
+  ...
+# Subtest: two simultaneous completed rows still produce one full-board reset
+ok 7 - two simultaneous completed rows still produce one full-board reset
+  ---
+  duration_ms: 1.154485
+  type: 'test'
+  ...
+# Subtest: pause prevents gravity, movement, rotation and hard drop
+ok 8 - pause prevents gravity, movement, rotation and hard drop
+  ---
+  duration_ms: 0.659268
+  type: 'test'
+  ...
+# Subtest: manual/autoplay handoff preserves board and active piece
+ok 9 - manual/autoplay handoff preserves board and active piece
+  ---
+  duration_ms: 1.22577
+  type: 'test'
+  ...
+# Subtest: gravity is elapsed-time based across different update frequencies
+ok 10 - gravity is elapsed-time based across different update frequencies
+  ---
+  duration_ms: 0.924427
+  type: 'test'
+  ...
+# Subtest: a dangerously high manual stack gets a safety reset, not game over
+ok 11 - a dangerously high manual stack gets a safety reset, not game over
+  ---
+  duration_ms: 0.477291
+  type: 'test'
+  ...
+# Subtest: top-out never writes negative board indexes or freezes the engine
+ok 12 - top-out never writes negative board indexes or freezes the engine
+  ---
+  duration_ms: 0.313069
+  type: 'test'
+  ...
+# Subtest: long-run autoplay stays low, completes rows and continues through random sequences
+ok 13 - long-run autoplay stays low, completes rows and continues through random sequences
+  ---
+  duration_ms: 228.353266
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.279614
